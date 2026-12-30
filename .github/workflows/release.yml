@@ -46,7 +46,7 @@ jobs:
           Copy-Item "scripts/install.ps1", "scripts/install.bat", "scripts/uninstall.ps1" $stage
           Compress-Archive -Path "$stage/*" -DestinationPath "SignalFinder-windows-x64.zip" -CompressionLevel Optimal
           Copy-Item "target/release/signal-finder.exe" "SignalFinder.exe"
-          & "SignalFinder.exe" --version
+          & ".\SignalFinder.exe" --version
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
