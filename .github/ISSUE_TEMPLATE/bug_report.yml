@@ -1,0 +1,39 @@
+name: "گزارش باگ / Bug report"
+description: "اعلام مشکل در برنامه"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: مشکل چیست؟
+      placeholder: "چه اتفاقی افتاد و انتظار داشتید چه اتفاقی بیفتد؟"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید
+      placeholder: |
+        1. برنامه را اجرا کردم...
+        2. روی صفحه ... رفتم
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: نسخه برنامه، سیستم‌عامل و مرورگر
+      placeholder: "1.0.0 — Windows 11 — Chrome 131 / موبایل Chrome"
+    validations:
+      required: true
+  - type: input
+    id: modem
+    attributes:
+      label: مدل مودم و فریمور
+      placeholder: "Huawei N5368X — 10.0.5.2"
+  - type: textarea
+    id: logs
+    attributes:
+      label: پیام خطا / اسکرین‌شات / خروجی Console مرورگر
+      description: "لطفاً رمز مودم و اطلاعات شناسایی‌کننده را حذف کنید."

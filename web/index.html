@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سیگنال‌یاب | Signal Finder</title>
+  <meta name="description" content="رادار سیگنال، جهت‌یاب و داشبورد زنده برای مودم‌های هواوی — روی کامپیوتر و موبایل">
+  <meta name="theme-color" content="#070c18">
+  <meta name="color-scheme" content="dark light">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="preload" href="/static/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css?v=1.0.0">
+</head>
+<body>
+
+<!-- ======================= ICON SPRITE ======================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 10v11"/><path d="m8.5 21 3.5-8 3.5 8"/><circle cx="12" cy="7" r="2.2"/><path d="M7.4 3.4a6.5 6.5 0 0 0 0 7.2M16.6 3.4a6.5 6.5 0 0 1 0 7.2"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="9" rx="2.5"/><path d="M7 14.5h.01M10.5 14.5h.01M17 14.5h1.5"/><path d="M7 10V7.5M17 10V7.5"/><circle cx="7" cy="6" r="1.2"/><circle cx="17" cy="6" r="1.2"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 6.5h.01M17.5 6.5h.01M6.5 17.5h.01M14 14h3v3h-3zM20 14v.01M14 20h3M20 18v3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.5 4.5L21 15M21 20v-5h-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5v14l9-7zM19 5v14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.4 4.3M6.2 6.7A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 24 24"><rect x="3" y="8" width="7" height="8" rx="1.5"/><rect x="14" y="8" width="7" height="8" rx="1.5"/><path d="M10 12h4M6 8V5M18 8V5M6 16v3M18 16v3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 6.5a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M13.5 9.5 16 12"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7 3 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+</svg>
+
+<!-- ======================= APP SHELL ======================= -->
+<div class="app" id="app">
+
+  <!-- Sidebar (desktop) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo-tile" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M18.5 36a17 17 0 0 1 27 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23.5 41.5a10 10 0 0 1 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="47" r="4" fill="#fff"/></svg>
+      </span>
+      <div class="brand-text">
+        <b>Signal Finder</b>
+        <small>رادار سیگنال هواوی</small>
+      </div>
+    </div>
+
+    <nav class="side-nav" aria-label="ناوبری اصلی">
+      <span class="nav-label">منو</span>
+      <button class="nav-item active" data-page="dashboard" type="button">
+        <svg class="ico"><use href="#i-dashboard"/></svg><span>داشبورد زنده</span>
+      </button>
+      <button class="nav-item" data-page="direction" type="button">
+        <svg class="ico"><use href="#i-compass"/></svg><span>جهت‌یاب سیگنال</span>
+      </button>
+      <button class="nav-item" data-page="cells" type="button">
+        <svg class="ico"><use href="#i-tower"/></svg><span>سلول‌ها و مکان‌ها</span>
+      </button>
+      <button class="nav-item" data-page="device" type="button">
+        <svg class="ico"><use href="#i-device"/></svg><span>دستگاه و تنظیمات</span>
+      </button>
+    </nav>
+
+    <div class="side-spacer"></div>
+
+    <div class="side-status" id="sideStatus">
+      <div class="side-status-head">
+        <span class="dot" id="sideDot"></span>
+        <span id="sideStatusText">در حال اتصال…</span>
+      </div>
+      <div class="side-status-host num" id="sideHost">—</div>
+      <div class="side-status-meta">
+        <span id="sideLatency">—</span>
+        <span id="sideInterval">—</span>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <span>نسخه <b id="sideVersion" class="num">1.0.0</b></span>
+      <span class="dot-sep">·</span>
+      <span>محلی و خصوصی</span>
+    </div>
+  </aside>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="logo-tile small" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M18.5 36a17 17 0 0 1 27 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23.5 41.5a10 10 0 0 1 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="47" r="4" fill="#fff"/></svg>
+        </span>
+        <div><b>Signal Finder</b><small>رادار سیگنال هواوی</small></div>
+      </div>
+
+      <div class="topbar-title">
+        <h1 id="pageTitle">داشبورد زنده</h1>
+        <p id="pageSubtitle">پایش لحظه‌ای سیگنال 5G و LTE</p>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pills" role="status" aria-live="polite">
+          <span class="pill" id="pillConn"><span class="dot"></span><span class="pill-text">در حال اتصال…</span></span>
+          <span class="pill" id="pillNet"><span class="dot"></span><span class="pill-text">—</span></span>
+          <span class="pill num" id="pillRate" title="تأخیر پاسخ مودم">—</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="btnBeep" type="button" title="بیپ صوتی" aria-label="بیپ صوتی">
+            <svg class="ico"><use href="#i-volume-off"/></svg>
+          </button>
+          <button class="icon-btn" id="btnTheme" type="button" title="تغییر تم روشن/تیره" aria-label="تغییر تم">
+            <svg class="ico"><use href="#i-sun"/></svg>
+          </button>
+          <button class="btn subtle sm share-btn" id="btnShare" type="button" title="اتصال از موبایل">
+            <svg class="ico"><use href="#i-qr"/></svg><span>موبایل</span>
+          </button>
+          <button class="icon-btn" id="btnSettings" type="button" title="تنظیمات اتصال" aria-label="تنظیمات اتصال">
+            <svg class="ico"><use href="#i-settings"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ======================= DASHBOARD ======================= -->
+      <section class="page active" id="page-dashboard" aria-label="داشبورد زنده">
+
+        <div class="status-strip alert info hidden" id="connectingNotice">
+          <svg class="ico"><use href="#i-refresh"/></svg>
+          <div><b>در حال اتصال به مودم…</b><span>اولین نمونه‌ها چند لحظه دیگر می‌رسند.</span></div>
+        </div>
+
+        <div class="alert warn hidden" id="contentionNotice">
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <div><b>تداخل نشست با کلاینت دیگر</b><span>یک برنامه یا تب دیگر (مثل پنل وب مودم یا LTE H-Monitor) مدام نشست مودم را می‌گیرد و نمونه‌گیری کند می‌شود. برای دقت بیشتر آن‌ها را ببند؛ Signal Finder خودش دوباره وارد می‌شود.</span></div>
+          <button class="btn subtle sm" id="btnDismissWarn" type="button">متوجه شدم</button>
+        </div>
+
+        <div class="alert error hidden" id="offlineNotice">
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <div><b id="offlineNoticeTitle">ارتباط با مودم قطع است</b><span id="offlineNoticeText"></span></div>
+          <button class="btn subtle sm" id="btnOfflineFix" type="button">تنظیمات اتصال</button>
+        </div>
+
+        <div class="kpi-grid">
+          <!-- 5G NR -->
+          <article class="card kpi kpi-nr" id="cardNR">
+            <div class="card-head">
+              <h2><span class="head-ico nr">5G</span> سیگنال 5G <span class="badge" id="nrBadge">NR</span></h2>
+            </div>
+            <div class="hero-row">
+              <div class="big num"><span id="nrRsrp">—</span><small>dBm</small></div>
+              <span class="q-label" id="nrLabel">بدون داده</span>
+            </div>
+            <div class="scale"><div class="fill" id="nrFill"></div></div>
+            <div class="scale-ticks num"><span>-120</span><span>-110</span><span>-100</span><span>-90</span><span>-80</span><span>-70</span></div>
+            <div class="substats">
+              <div class="stat"><span class="k">SINR (کیفیت)</span><span class="v num" id="nrSinr">—</span></div>
+              <div class="stat"><span class="k">RSRQ</span><span class="v num" id="nrRsrq">—</span></div>
+              <div class="stat"><span class="k">باند / پهنا</span><span class="v num" id="nrBand">—</span></div>
+            </div>
+            <div class="substats">
+              <div class="stat"><span class="k">Rank (MIMO)</span><span class="v num" id="nrRank">—</span></div>
+              <div class="stat"><span class="k">CQI</span><span class="v num" id="nrCqi">—</span></div>
+              <div class="stat"><span class="k">ARFCN / فرکانس</span><span class="v num" id="nrArfcn">—</span></div>
+            </div>
+          </article>
+
+          <!-- LTE -->
+          <article class="card kpi kpi-lte" id="cardLTE">
+            <div class="card-head">
+              <h2><span class="head-ico lte">4G</span> لنگر LTE <span class="badge" id="lteBadge">LTE</span></h2>
+            </div>
+            <div class="hero-row">
+              <div class="big num"><span id="lteRsrp">—</span><small>dBm</small></div>
+              <span class="q-label" id="lteLabel">بدون داده</span>
+            </div>
+            <div class="scale"><div class="fill" id="lteFill"></div></div>
+            <div class="scale-ticks num"><span>-120</span><span>-110</span><span>-100</span><span>-90</span><span>-80</span><span>-70</span></div>
+            <div class="substats">
+              <div class="stat"><span class="k">SINR</span><span class="v num" id="lteSinr">—</span></div>
+              <div class="stat"><span class="k">RSRQ</span><span class="v num" id="lteRsrq">—</span></div>
+              <div class="stat"><span class="k">باند / پهنا</span><span class="v num" id="lteBand">—</span></div>
+            </div>
+            <div class="substats">
+              <div class="stat"><span class="k">PCI سلول</span><span class="v num" id="ltePci">—</span></div>
+              <div class="stat"><span class="k">eNodeB</span><span class="v num" id="lteEnb">—</span></div>
+              <div class="stat"><span class="k">EARFCN</span><span class="v num" id="lteEarfcn">—</span></div>
+            </div>
+          </article>
+
+          <!-- Score -->
+          <article class="card kpi kpi-score" id="cardScore">
+            <div class="card-head">
+              <h2><span class="head-ico score"><svg class="ico"><use href="#i-star"/></svg></span> امتیاز سیگنال <span class="badge" id="scoreTrend">—</span></h2>
+            </div>
+            <div class="score-wrap">
+              <div class="ring-wrap">
+                <svg class="ring" viewBox="0 0 150 150" aria-hidden="true">
+                  <circle class="ring-track" cx="75" cy="75" r="58"/>
+                  <circle class="ring-arc" id="scoreArc" cx="75" cy="75" r="58" transform="rotate(-90 75 75)"/>
+                </svg>
+                <div class="ring-center"><b class="num" id="scoreVal">—</b><span>از ۱۰۰</span></div>
+              </div>
+              <div class="score-side">
+                <span class="q-label" id="scoreLabel">بدون داده</span>
+                <p class="hint" id="scoreHint">در حال دریافت داده از مودم…</p>
+              </div>
+            </div>
+            <div class="bestdir hidden" id="bestDir"></div>
+          </article>
+        </div>
+
+        <div class="grid dash-grid">
+          <!-- Live chart -->
+          <article class="card chart-card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-chart"/></svg></span> نمودار زنده سیگنال</h2>
+              <div class="head-actions">
+                <div class="seg" id="chartRange" role="group" aria-label="بازه نمودار">
+                  <button type="button" data-range="90" class="active">۹۰ ثانیه</button>
+                  <button type="button" data-range="300">۵ دقیقه</button>
+                </div>
+                <button class="btn ghost sm" id="btnResetChart" type="button">پاک کردن</button>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="chart" aria-label="نمودار زنده RSRP و SINR"></canvas></div>
+            <div class="legend">
+              <span><i style="background:var(--c-nr)"></i>5G RSRP</span>
+              <span><i style="background:var(--c-lte)"></i>LTE RSRP</span>
+              <span><i style="background:var(--c-nr-sinr)"></i>5G SINR</span>
+              <span><i style="background:var(--c-lte-sinr)"></i>LTE SINR</span>
+            </div>
+            <div class="mini-stats">
+              <div class="stat"><span class="k">بیشترین 5G RSRP</span><span class="v num" id="stMaxNr">—</span></div>
+              <div class="stat"><span class="k">میانگین 5G RSRP</span><span class="v num" id="stAvgNr">—</span></div>
+              <div class="stat"><span class="k">بیشترین 5G SINR</span><span class="v num" id="stMaxSinr">—</span></div>
+              <div class="stat"><span class="k">نمونه‌های نمودار</span><span class="v num" id="stCount">0</span></div>
+            </div>
+          </article>
+
+          <!-- Connection summary -->
+          <article class="card summary-card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-wifi"/></svg></span> خلاصه اتصال</h2>
+              <span class="badge" id="sumNetBadge">—</span>
+            </div>
+            <div class="sum-list">
+              <div class="sum-row"><span class="k">وضعیت شبکه</span><span class="v" id="sumNet">—</span></div>
+              <div class="sum-row"><span class="k">باند سرویس</span><span class="v num" id="sumBand">—</span></div>
+              <div class="sum-row"><span class="k">شناسه سلول</span><span class="v num" id="sumCell">—</span></div>
+              <div class="sum-row"><span class="k">اپراتور</span><span class="v" id="sumPlmn">—</span></div>
+              <div class="sum-row"><span class="k">پروتکل ورود</span><span class="v num" id="sumProto">—</span></div>
+            </div>
+            <div class="traffic-grid">
+              <div class="tr-tile down"><span class="k"><svg class="ico"><use href="#i-arrow-down"/></svg> دانلود</span><b class="num" id="sumDown">—</b></div>
+              <div class="tr-tile up"><span class="k"><svg class="ico"><use href="#i-arrow-up"/></svg> آپلود</span><b class="num" id="sumUp">—</b></div>
+            </div>
+            <div class="sum-foot">
+              <span>مصرف امروز: <b class="num" id="sumToday">—</b></span>
+              <span>مدت اتصال: <b class="num" id="sumUptime">—</b></span>
+            </div>
+          </article>
+        </div>
+
+        <p class="page-note">
+          <svg class="ico"><use href="#i-info"/></svg>
+          داده‌ها مستقیم از API محلی مودم خوانده می‌شوند و هیچ اطلاعاتی به اینترنت ارسال نمی‌شود. برای بهترین نتیجه، مودم را آهسته بچرخان و ببین در کدام جهت RSRP و SINR بیشتر و پایدارتر است.
+        </p>
+      </section>
+
+      <!-- ======================= DIRECTION FINDER ======================= -->
+      <section class="page" id="page-direction" aria-label="جهت‌یاب سیگنال">
+        <div class="grid dir-grid">
+          <article class="card dial-card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-compass"/></svg></span> جهت مودم (نمای از بالا)</h2>
+              <div class="head-actions">
+                <button class="btn primary sm" id="btnScan" type="button"><svg class="ico"><use href="#i-play"/></svg> اسکن ۳۶۰°</button>
+                <button class="btn ghost sm" id="btnResetBins" type="button">پاک کردن اندازه‌گیری‌ها</button>
+              </div>
+            </div>
+
+            <div class="dial-layout">
+              <div class="dial-canvas-wrap">
+                <canvas id="dial" width="900" height="900" aria-label="قطب‌نمای جهت مودم"></canvas>
+              </div>
+              <div class="dial-side">
+                <div class="heading-control">
+                  <label for="headingInput">جهت فعلی مودم</label>
+                  <div class="heading-row">
+                    <div class="heading-big num"><span id="headingVal">0</span>°</div>
+                    <input type="number" id="headingInput" min="0" max="359" step="5" value="0" inputmode="numeric" aria-label="درجه جهت مودم">
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn subtle sm" id="btnM15" type="button" dir="ltr">−15°</button>
+                    <button class="btn subtle sm" id="btnP15" type="button" dir="ltr">+15°</button>
+                    <button class="btn subtle sm" id="btnP45" type="button" dir="ltr">+45°</button>
+                  </div>
+                </div>
+                <p class="hint">مودم را بچرخان و عقربه را با جهت واقعی آن هم‌راستا کن (۰° = شمال). هر لحظه، سیگنال همان جهت ثبت می‌شود.</p>
+
+                <div class="substats two-col">
+                  <div class="stat"><span class="k">نمونه‌های این جهت</span><span class="v num" id="binCount">0</span></div>
+                  <div class="stat"><span class="k">میانگین RSRP این جهت</span><span class="v num" id="binAvg">—</span></div>
+                </div>
+                <div class="prog"><i id="scanProg"></i></div>
+
+                <div class="scan-banner" id="scanBanner">
+                  <div class="scan-info">
+                    <span>مودم را رو به این جهت بگیر و نگه دار:</span>
+                    <b class="num" id="scanAngle">0°</b>
+                    <span class="num scan-timer" id="scanTimer"></span>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn subtle sm" id="btnScanNext" type="button"><svg class="ico"><use href="#i-skip"/></svg> جهت بعدی</button>
+                    <button class="btn danger sm" id="btnScanStop" type="button"><svg class="ico"><use href="#i-stop"/></svg> توقف</button>
+                  </div>
+                </div>
+                <div class="alert success hidden" id="scanResult"></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="stack">
+            <article class="card">
+              <div class="card-head">
+                <h2><span class="head-ico"><svg class="ico"><use href="#i-wifi"/></svg></span> سیگنال همین لحظه</h2>
+              </div>
+              <div class="live-mini">
+                <div class="mini-metric"><span class="k">5G RSRP</span><b class="num" id="dirNr">—</b></div>
+                <div class="mini-metric"><span class="k">LTE RSRP</span><b class="num" id="dirLte">—</b></div>
+                <div class="mini-metric"><span class="k">SINR</span><b class="num" id="dirSinr">—</b></div>
+                <div class="mini-metric"><span class="k">امتیاز</span><b class="num" id="dirScore">—</b></div>
+              </div>
+              <div class="bestdir hidden" id="bestDirSide"></div>
+            </article>
+
+            <article class="card guide-card">
+              <div class="card-head">
+                <h2><span class="head-ico"><svg class="ico"><use href="#i-info"/></svg></span> روش استفاده</h2>
+              </div>
+              <ol class="steps">
+                <li><b>مودم را در جهت مورد نظر نگه دار</b><span>مثلاً پشت‌بوم یا پنجره؛ پنل جلویی مودم رو به آن سمت باشد.</span></li>
+                <li><b>جهت را روی قطب‌نما تنظیم کن</b><span>۰ درجه یعنی شمال. عقربه را بکش، درجه را وارد کن یا از دکمه‌های ±۱۵ درجه استفاده کن.</span></li>
+                <li><b>حداقل ۱۵ تا ۲۰ ثانیه صبر کن</b><span>اپ میانگین RSRP و SINR همان جهت را ثبت می‌کند و بهترین جهت را پیشنهاد می‌دهد.</span></li>
+                <li><b>یا از اسکن خودکار ۳۶۰° استفاده کن</b><span>اپ هر ۱۵ درجه را ۲.۶ ثانیه نمونه‌برداری می‌کند؛ فقط مودم را در جهت نمایش‌داده‌شده بچرخان.</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= CELLS & PLACES ======================= -->
+      <section class="page" id="page-cells" aria-label="سلول‌ها و مکان‌ها">
+        <div class="grid two">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-tower"/></svg></span> دکل‌ها و سلول‌ها (بر اساس PCI)</h2>
+              <div class="head-actions"><button class="btn ghost sm" id="btnResetTowers" type="button">پاک کردن</button></div>
+            </div>
+            <div class="tower-layout">
+              <div class="tower-canvas-wrap">
+                <canvas id="towers" width="720" height="720" aria-label="نقشه قطبی دکل‌ها"></canvas>
+              </div>
+              <div class="table-scroll tower-table">
+                <table>
+                  <thead><tr><th>PCI</th><th>نقش</th><th>قوی‌ترین RSRP</th><th>بهترین جهت</th><th>دفعات</th></tr></thead>
+                  <tbody id="towerRows"><tr><td colspan="5" class="empty">با چرخاندن مودم، سلول‌ها و جهت آن‌ها اینجا نقشه می‌شود…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="card-note">مودم PCI و eNodeB سلول LTE و PCI همسایه‌ها را گزارش می‌کند. با چرخاندن ۳۶۰ درجه، قدرت هر سلول در هر جهت ثبت می‌شود؛ نزدیک‌تر به مرکز یعنی سیگنال قوی‌تر و جهت عقربه بهترین جهت مشاهده‌شده است.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-save"/></svg></span> مقایسه مکان‌ها</h2>
+              <div class="head-actions"><button class="btn ghost sm" id="btnExport" type="button"><svg class="ico"><use href="#i-download"/></svg> خروجی JSON</button></div>
+            </div>
+            <div class="places-bar">
+              <input id="placeName" maxlength="80" placeholder="نام مکان (مثلاً پشت‌بوم، اتاق پذیرایی، پنجره شمالی)…" aria-label="نام مکان">
+              <button class="btn primary" id="btnSavePlace" type="button"><svg class="ico"><use href="#i-save"/></svg> ذخیره این مکان</button>
+            </div>
+            <div class="table-scroll">
+              <table class="places-table">
+                <thead><tr><th>مکان</th><th>5G (بهترین / میانگین)</th><th>5G SINR</th><th>LTE RSRP</th><th>امتیاز</th><th>بهترین جهت</th><th>زمان</th><th></th></tr></thead>
+                <tbody id="placeRows"><tr><td colspan="8" class="empty">هنوز مکانی ذخیره نشده است.</td></tr></tbody>
+              </table>
+            </div>
+            <p class="card-note">وقتی مودم را به جای جدیدی بردی، نامش را بنویس و «ذخیره این مکان» را بزن؛ میانگین ۱۰ نمونه آخر و بهترین جهت ثبت می‌شود تا مکان‌ها را مقایسه کنی.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================= DEVICE & SETTINGS ======================= -->
+      <section class="page" id="page-device" aria-label="دستگاه و تنظیمات">
+        <div class="grid two">
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-device"/></svg></span> مشخصات مودم</h2>
+              <span class="badge accent" id="devProtocol">—</span>
+            </div>
+            <div class="info-list">
+              <div class="info-row"><span class="k">نام دستگاه</span><span class="v" id="devName">—</span></div>
+              <div class="info-row"><span class="k">خانواده / کلاس</span><span class="v num" id="devFamily">—</span></div>
+              <div class="info-row"><span class="k">نسخه نرم‌افزار</span><span class="v num" id="devFirmware">—</span></div>
+              <div class="info-row"><span class="k">نسخه سخت‌افزار</span><span class="v num" id="devHardware">—</span></div>
+              <div class="info-row"><span class="k">نسخه Web UI</span><span class="v num" id="devWebui">—</span></div>
+              <div class="info-row"><span class="k">حالت کاری</span><span class="v num" id="devWork">—</span></div>
+              <div class="info-row"><span class="k">مدت روشن بودن</span><span class="v num" id="devUptime">—</span></div>
+              <div class="info-row"><span class="k">IMEI (مخفی)</span><span class="v num" id="devImei">—</span></div>
+              <div class="info-row"><span class="k">سریال (مخفی)</span><span class="v num" id="devSerial">—</span></div>
+              <div class="info-row"><span class="k">آدرس API مودم</span><span class="v num" id="devHost">—</span></div>
+              <div class="info-row"><span class="k">تأخیر پاسخ</span><span class="v num" id="devLatency">—</span></div>
+              <div class="info-row"><span class="k">آخرین پاسخ موفق</span><span class="v num" id="devLastSeen">—</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-chart"/></svg></span> مصرف داده و ترافیک</h2>
+              <span class="badge" id="usageBadge">—</span>
+            </div>
+            <div class="rate-grid">
+              <div class="rate-tile down">
+                <span class="k"><svg class="ico"><use href="#i-arrow-down"/></svg> سرعت دانلود</span>
+                <b class="num" id="trDownRate">—</b>
+              </div>
+              <div class="rate-tile up">
+                <span class="k"><svg class="ico"><use href="#i-arrow-up"/></svg> سرعت آپلود</span>
+                <b class="num" id="trUpRate">—</b>
+              </div>
+            </div>
+            <div class="usage-list">
+              <div class="usage-row"><span class="k">مصرف امروز</span><span class="v num" id="trToday">—</span></div>
+              <div class="usage-row"><span class="k">مصرف این ماه (دانلود / آپلود)</span><span class="v num" id="trMonth">—</span></div>
+              <div class="usage-row"><span class="k">کل دانلود / آپلود</span><span class="v num" id="trTotal">—</span></div>
+              <div class="usage-row"><span class="k">مدت اتصال فعلی</span><span class="v num" id="trUptime">—</span></div>
+              <div class="usage-row"><span class="k">آخرین بازنشانی آمار ماه</span><span class="v num" id="trLastClear">—</span></div>
+            </div>
+            <p class="card-note">سرعت‌ها هر ۲ ثانیه از مودم خوانده می‌شوند. اگر مودم شما این endpoint را نداشته باشد، این بخش خالی می‌ماند.</p>
+          </article>
+
+          <article class="card mobile-card" id="mobileCard">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-qr"/></svg></span> استفاده روی موبایل و تبلت</h2>
+              <span class="badge accent">وب اپلیکیشن</span>
+            </div>
+            <div class="mobile-layout">
+              <div class="qr-box" id="qrBox" aria-label="کد QR آدرس موبایل"></div>
+              <div class="mobile-info">
+                <p class="hint strong">گوشی یا تبلت را به همان وای‌فای مودم وصل کن، سپس کد QR را با دوربین گوشی اسکن کن یا آدرس زیر را در مرورگر گوشی باز کن.</p>
+                <div class="url-copy">
+                  <code id="lanUrlText" dir="ltr">—</code>
+                  <button class="btn subtle sm" id="btnCopyUrl" type="button"><svg class="ico"><use href="#i-copy"/></svg> کپی</button>
+                </div>
+                <ol class="steps compact">
+                  <li><b>Signal Finder را روی کامپیوتر روشن نگه دار</b><span>کامپیوتر نقش سرور محلی را دارد و باید به مودم وصل بماند.</span></li>
+                  <li><b>گوشی را به وای‌فای مودم وصل کن</b><span>لازم نیست گوشی به اینترنت وصل باشد؛ فقط همان شبکه محلی کافی است.</span></li>
+                  <li><b>لینک را باز کن و به صفحه اصلی اضافه کن</b><span>در مرورگر گوشی از منو «افزودن به صفحه اصلی» را بزن تا مثل یک اپ باز شود.</span></li>
+                </ol>
+                <div class="alert warn hidden" id="lanUnavailable">آدرس شبکه محلی پیدا نشد. مطمئن شو کامپیوتر به وای‌فای یا LAN مودم وصل است و برنامه را دوباره اجرا کن.</div>
+                <div class="alert info hidden" id="remoteClientNote">شما همین حالا از طریق شبکه محلی متصل هستید. تنظیمات مودم فقط از روی کامپیوتری که Signal Finder روی آن اجرا شده قابل تغییر است.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="settingsCard">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-settings"/></svg></span> تنظیمات اتصال</h2>
+              <span class="badge" id="settingsBadge">فقط این کامپیوتر</span>
+            </div>
+            <div class="alert info hidden" id="remoteSettingsNote">تغییر تنظیمات فقط از روی کامپیوتری که Signal Finder روی آن اجرا شده (یا با اجرای برنامه با گزینه <code dir="ltr">--allow-remote-setup</code>) امکان‌پذیر است.</div>
+            <form id="settingsForm" autocomplete="off">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="setHost">آدرس مودم</label>
+                  <input id="setHost" dir="ltr" placeholder="192.168.8.1" required spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="setUsername">نام کاربری</label>
+                  <input id="setUsername" dir="ltr" value="admin" spellcheck="false" autocomplete="off">
+                </div>
+                <div class="field span2">
+                  <label for="setPassword">رمز عبور مدیر مودم <small>برای تغییر رمز پر کن؛ در غیر این صورت خالی بگذار</small></label>
+                  <div class="input-wrap">
+                    <input id="setPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="••••••••">
+                    <button type="button" class="eye-btn" id="setPwToggle" aria-label="نمایش رمز"><svg class="ico"><use href="#i-eye"/></svg></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="setInterval">فاصله نمونه‌گیری</label>
+                  <select id="setInterval">
+                    <option value="250">۴ بار در ثانیه (سریع‌ترین)</option>
+                    <option value="500">۲ بار در ثانیه (پیشنهادی)</option>
+                    <option value="1000">۱ بار در ثانیه (سبک‌تر)</option>
+                    <option value="2000">هر ۲ ثانیه (کم‌مصرف)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="btnSaveSettings"><svg class="ico"><use href="#i-refresh"/></svg> تست و ذخیره اتصال</button>
+                <span class="hint">رمز فقط روی همین کامپیوتر و در پوشه تنظیمات کاربر ذخیره می‌شود.</span>
+              </div>
+              <div class="alert hidden" id="setResult" role="status"></div>
+            </form>
+          </article>
+
+          <article class="card help-card">
+            <div class="card-head">
+              <h2><span class="head-ico"><svg class="ico"><use href="#i-info"/></svg></span> راهنما و سازگاری</h2>
+            </div>
+            <div class="help-grid">
+              <div>
+                <h3>مودم‌های تحت پوشش</h3>
+                <p>این برنامه برای خانواده Huawei HiLink / EMUI طراحی شده است: مودم‌های 4G/5G CPE و روترهای همراه (مثل 5G CPE Max، CPE Pro، B525، B618، B818، AI Cube و مدل‌های مشابه). ورود با SCRAM-SHA256 و در صورت نیاز دو روش ورود قدیمی‌تر به‌صورت خودکار امتحان می‌شود.</p>
+              </div>
+              <div>
+                <h3>رمز مدیر مودم</h3>
+                <p>رمز پیش‌فرض روی برچسب زیر مودم نوشته شده و معمولاً <code dir="ltr">admin</code> یا همان رمز وای‌فای است. اگر رمز را عوض کرده‌اید، همان رمز جدید پنل مدیریت مودم را وارد کنید.</p>
+              </div>
+              <div>
+                <h3>تداخل سشن</h3>
+                <p>مودم‌های هواوی معمولاً فقط یک نشست فعال می‌دهند. اگر پنل وب مودم یا برنامه‌هایی مثل LTE H-Monitor باز باشند، ممکن است سشن را بگیرند؛ Signal Finder خودش دوباره وارد می‌شود، اما برای دقت بیشتر آن‌ها را ببند.</p>
+              </div>
+              <div>
+                <h3>حریم خصوصی و امنیت</h3>
+                <p>همه داده‌ها فقط روی شبکه محلی شما پردازش می‌شوند و برنامه هیچ درخواستی به اینترنت نمی‌فرستد. رمز مودم هرگز به مرورگر ارسال نمی‌شود و تنظیمات فقط از روی همین کامپیوتر قابل تغییر است.</p>
+              </div>
+              <div>
+                <h3>پشتیبانی از مدل‌های دیگر</h3>
+                <p>اگر مدل شما داده‌ها را ناقص نشان می‌دهد، از صفحه GitHub پروژه یک گزارش سازگاری ثبت کنید تا نام فیلدها و مسیرهای API آن مدل اضافه شود.</p>
+              </div>
+              <div>
+                <h3>اجرای مجدد برنامه</h3>
+                <p>فایل <code dir="ltr">SignalFinder.exe</code> را اجرا کنید؛ مرورگر به‌صورت خودکار باز می‌شود. برای اجرا روی پورت دیگر از <code dir="ltr">--port 8766</code> استفاده کنید.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottom-nav" aria-label="ناوبری موبایل">
+    <button class="bn-item active" data-page="dashboard" type="button"><svg class="ico"><use href="#i-dashboard"/></svg><span>داشبورد</span></button>
+    <button class="bn-item" data-page="direction" type="button"><svg class="ico"><use href="#i-compass"/></svg><span>جهت‌یاب</span></button>
+    <button class="bn-item" data-page="cells" type="button"><svg class="ico"><use href="#i-tower"/></svg><span>سلول‌ها</span></button>
+    <button class="bn-item" data-page="device" type="button"><svg class="ico"><use href="#i-device"/></svg><span>دستگاه</span></button>
+  </nav>
+</div>
+
+<!-- ======================= SETUP WIZARD ======================= -->
+<div class="overlay hidden" id="wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+  <div class="wizard-card">
+    <div class="wizard-top">
+      <div class="brand-row">
+        <span class="logo-tile" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M18.5 36a17 17 0 0 1 27 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23.5 41.5a10 10 0 0 1 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="47" r="4" fill="#fff"/></svg>
+        </span>
+        <div>
+          <b id="wizardTitle">راه‌اندازی Signal Finder</b>
+          <small>اتصال به مودم هواوی در ۳ مرحله ساده</small>
+        </div>
+      </div>
+      <button class="icon-btn hidden" id="wizardClose" type="button" aria-label="بستن راه‌اندازی"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+
+    <ol class="stepper" id="wizardStepper">
+      <li data-s="1"><span class="n">۱</span><div><b>اتصال به مودم</b><small>کابل یا وای‌فای</small></div></li>
+      <li data-s="2"><span class="n">۲</span><div><b>پیدا کردن مودم</b><small>جستجوی خودکار</small></div></li>
+      <li data-s="3"><span class="n">۳</span><div><b>ورود و اتصال</b><small>رمز مدیر مودم</small></div></li>
+    </ol>
+
+    <!-- Step 1 -->
+    <div class="wstep" data-wstep="1">
+      <h3 class="wstep-title">اول کامپیوتر را به مودم وصل کن</h3>
+      <p class="wstep-sub">Signal Finder اطلاعات سیگنال را مستقیم از خود مودم می‌خواند؛ پس کامپیوتر باید به مودم دسترسی شبکه‌ای داشته باشد.</p>
+      <div class="connect-cards">
+        <div class="connect-card">
+          <span class="cc-ico"><svg class="ico"><use href="#i-cable"/></svg></span>
+          <b>۱. اتصال فیزیکی</b>
+          <span>کامپیوتر را با کابل LAN به یکی از پورت‌های LAN مودم وصل کن، یا به وای‌فای مودم وصل شو. برای مودم‌های USB، کابل USB را به کامپیوتر بزن.</span>
+        </div>
+        <div class="connect-card">
+          <span class="cc-ico"><svg class="ico"><use href="#i-power"/></svg></span>
+          <b>۲. روشن بودن مودم</b>
+          <span>مودم روشن باشد و چراغ‌های Power / Network / Wi-Fi فعال باشند. اگر مودم تازه روشن شده، چند دقیقه صبر کن تا شبکه راه بیفتد.</span>
+        </div>
+        <div class="connect-card">
+          <span class="cc-ico"><svg class="ico"><use href="#i-key"/></svg></span>
+          <b>۳. رمز مدیر مودم</b>
+          <span>رمز پنل مدیریت روی برچسب زیر مودم نوشته شده است؛ معمولاً <code dir="ltr">admin</code> یا همان رمز وای‌فای است.</span>
+        </div>
+      </div>
+      <div class="alert info">
+        <svg class="ico"><use href="#i-info"/></svg>
+        <div><b>نیازی به اینترنت اضافه نیست.</b><span>این برنامه کاملاً محلی کار می‌کند و هیچ اطلاعاتی به بیرون ارسال نمی‌شود.</span></div>
+      </div>
+      <div class="wizard-actions">
+        <span class="spacer"></span>
+        <button class="btn primary lg" id="wizNext1" type="button">ادامه؛ پیدا کردن مودم <span aria-hidden="true">←</span></button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="wstep hidden" data-wstep="2">
+      <h3 class="wstep-title">مودم را پیدا کن</h3>
+      <p class="wstep-sub">آدرس‌های رایج مودم‌های هواوی (مثل <code dir="ltr">192.168.8.1</code>) به‌صورت خودکار بررسی می‌شوند.</p>
+      <div class="probe-status" id="probeStatus" role="status"></div>
+      <div class="probe-list" id="probeList"></div>
+      <div class="manual-row">
+        <label for="manualHost">یا آدرس مودم را دستی وارد کن:</label>
+        <div class="manual-input">
+          <input id="manualHost" dir="ltr" placeholder="192.168.8.1" spellcheck="false" inputmode="url" autocomplete="off">
+          <button class="btn subtle" id="btnManualProbe" type="button"><svg class="ico"><use href="#i-search"/></svg> بررسی آدرس</button>
+        </div>
+      </div>
+      <div class="alert hidden" id="probeHint"></div>
+      <div class="wizard-actions">
+        <button class="btn ghost" id="wizBack2" type="button">مرحله قبل</button>
+        <span class="spacer"></span>
+        <button class="btn primary lg" id="wizNext2" type="button" disabled>ادامه <span aria-hidden="true">←</span></button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="wstep hidden" data-wstep="3">
+      <form id="wizForm" autocomplete="off">
+        <h3 class="wstep-title">وارد مودم شو</h3>
+        <p class="wstep-sub">رمز مدیر مودم را وارد کن تا Signal Finder بتواند سیگنال را بخواند. این رمز فقط روی همین کامپیوتر ذخیره می‌شود.</p>
+        <div class="selected-modem">
+          <span class="sm-ico"><svg class="ico"><use href="#i-device"/></svg></span>
+          <div><small>مودم انتخاب‌شده</small><b class="num" id="wizSelectedHost" dir="ltr">—</b></div>
+          <span class="badge success">Huawei HiLink</span>
+        </div>
+        <div class="field">
+          <label for="wizPassword">رمز عبور مدیر مودم</label>
+          <div class="input-wrap">
+            <input id="wizPassword" type="password" dir="ltr" autocomplete="current-password" placeholder="رمز پنل مدیریت مودم" required>
+            <button type="button" class="eye-btn" id="wizPwToggle" aria-label="نمایش رمز"><svg class="ico"><use href="#i-eye"/></svg></button>
+          </div>
+          <small class="field-hint">رمز پیش‌فرض روی برچسب زیر مودم نوشته شده است (معمولاً <code dir="ltr">admin</code> یا رمز وای‌فای). اگر اشتباه وارد شود، مودم ممکن است چند دقیقه ورود را قفل کند.</small>
+        </div>
+        <details class="adv">
+          <summary>تنظیمات پیشرفته (اختیاری)</summary>
+          <div class="form-grid">
+            <div class="field">
+              <label for="wizUsername">نام کاربری</label>
+              <input id="wizUsername" dir="ltr" value="admin" spellcheck="false" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="wizInterval">فاصله نمونه‌گیری</label>
+              <select id="wizInterval">
+                <option value="250">۴ بار در ثانیه (سریع‌ترین)</option>
+                <option value="500" selected>۲ بار در ثانیه (پیشنهادی)</option>
+                <option value="1000">۱ بار در ثانیه (سبک‌تر)</option>
+                <option value="2000">هر ۲ ثانیه (کم‌مصرف)</option>
+              </select>
+            </div>
+          </div>
+        </details>
+        <div class="alert error hidden" id="setupError" role="alert"></div>
+        <div class="wizard-actions">
+          <button class="btn ghost" id="wizBack3" type="button">مرحله قبل</button>
+          <span class="spacer"></span>
+          <button class="btn primary lg" id="wizConnectBtn" type="submit">تست اتصال و شروع</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 4: success -->
+    <div class="wstep hidden" data-wstep="4">
+      <div class="success-hero">
+        <div class="success-check"><svg class="ico"><use href="#i-check"/></svg></div>
+        <h3>اتصال برقرار شد!</h3>
+        <p>Signal Finder در حال دریافت داده زنده از مودم است.</p>
+      </div>
+      <div class="success-device">
+        <span class="sm-ico"><svg class="ico"><use href="#i-device"/></svg></span>
+        <div><small>مودم متصل‌شده</small><b id="sucDevice">—</b></div>
+        <span class="badge success num" id="sucProto">—</span>
+      </div>
+      <div class="mini-stats success-stats">
+        <div class="stat"><span class="k">5G RSRP</span><span class="v num" id="sucNr">—</span></div>
+        <div class="stat"><span class="k">LTE RSRP</span><span class="v num" id="sucLte">—</span></div>
+        <div class="stat"><span class="k">شبکه</span><span class="v" id="sucNet">—</span></div>
+      </div>
+      <div class="wizard-actions">
+        <span class="spacer"></span>
+        <button class="btn primary lg" id="wizEnter" type="button">ورود به داشبورد <span aria-hidden="true">←</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= QR MODAL ======================= -->
+<div class="overlay hidden" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <b id="qrModalTitle">استفاده روی موبایل و تبلت</b>
+        <small>گوشی را به همان وای‌فای مودم وصل کن</small>
+      </div>
+      <button class="icon-btn" id="btnQrClose" type="button" aria-label="بستن"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="qr-box" id="qrModalBox"></div>
+    <div class="url-copy">
+      <code id="qrModalUrl" dir="ltr">—</code>
+      <button class="btn subtle sm" id="btnQrCopy" type="button"><svg class="ico"><use href="#i-copy"/></svg> کپی لینک</button>
+    </div>
+    <p class="hint">این کد را با دوربین گوشی اسکن کن یا آدرس بالا را در مرورگر گوشی باز کن. Signal Finder باید روی همین کامپیوتر روشن بماند. برای استفاده شبیه اپ، در مرورگر گوشی «افزودن به صفحه اصلی» را بزن.</p>
+    <div class="alert warn hidden" id="qrUnavailable">آدرس شبکه محلی در دسترس نیست. مطمئن شو کامپیوتر به شبکه مودم وصل است.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <span class="logo-tile big">
+      <svg viewBox="0 0 64 64"><path d="M18.5 36a17 17 0 0 1 27 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23.5 41.5a10 10 0 0 1 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="32" cy="47" r="4" fill="#fff"/></svg>
+    </span>
+    <b>Signal Finder</b>
+    <span>در حال آماده‌سازی داشبورد…</span>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:24px;text-align:center;font-family:Tahoma">برای استفاده از Signal Finder باید جاوااسکریپت مرورگر فعال باشد.</div>
+</noscript>
+
+<script src="/static/qr.js?v=1.0.0" defer></script>
+<script src="/static/app.js?v=1.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build ${{ matrix.artifact }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: SignalFinder-windows-x64
+          - os: ubuntu-latest
+            artifact: signal-finder-linux-x64
+          - os: macos-latest
+            artifact: signal-finder-macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release
+        run: cargo build --release --locked
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $stage = "stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "target/release/signal-finder.exe" "$stage/SignalFinder.exe"
+          Copy-Item "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md" $stage
+          Copy-Item "licenses" "$stage/licenses" -Recurse
+          Copy-Item "scripts/install.ps1", "scripts/install.bat", "scripts/uninstall.ps1" $stage
+          Compress-Archive -Path "$stage/*" -DestinationPath "SignalFinder-windows-x64.zip" -CompressionLevel Optimal
+          Copy-Item "target/release/signal-finder.exe" "SignalFinder.exe"
+          & "SignalFinder.exe" --version
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p "stage/signal-finder-linux-x64"
+          cp target/release/signal-finder "stage/signal-finder-linux-x64/"
+          cp README.md LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md "stage/signal-finder-linux-x64/"
+          cp -r licenses "stage/signal-finder-linux-x64/"
+          tar -C stage -czf signal-finder-linux-x64.tar.gz signal-finder-linux-x64
+          ./target/release/signal-finder --version
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p "stage/signal-finder-macos-arm64"
+          cp target/release/signal-finder "stage/signal-finder-macos-arm64/"
+          cp README.md LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md "stage/signal-finder-macos-arm64/"
+          cp -r licenses "stage/signal-finder-macos-arm64/"
+          tar -C stage -czf signal-finder-macos-arm64.tar.gz signal-finder-macos-arm64
+          ./target/release/signal-finder --version
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          if-no-files-found: ignore
+          path: |
+            SignalFinder.exe
+            SignalFinder-windows-x64.zip
+            signal-finder-linux-x64.tar.gz
+            signal-finder-macos-arm64.tar.gz
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: List release files
+        run: ls -la artifacts
+      - name: Create/Update release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+          draft: false
+          prerelease: false

@@ -1,0 +1,23 @@
+{
+  "name": "Signal Finder — رادار سیگنال هواوی",
+  "short_name": "Signal Finder",
+  "description": "رادار سیگنال، جهت‌یاب و داشبورد زنده برای مودم‌های هواوی روی کامپیوتر و موبایل",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070c18",
+  "theme_color": "#070c18",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "داشبورد زنده", "url": "/#dashboard", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "جهت‌یاب سیگنال", "url": "/#direction", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "سلول‌ها و مکان‌ها", "url": "/#cells", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

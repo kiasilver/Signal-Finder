@@ -1,0 +1,68 @@
+name: "گزارش سازگاری مودم / Modem compatibility report"
+description: "اعلام مدل مودم هواوی که کار می‌کند یا کار نمی‌کند"
+title: "[Compatibility] "
+labels: ["modem-compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ممنون که کمک می‌کنید پوشش Signal Finder بیشتر شود! لطفاً **IMEI، شماره سریال، شماره تلفن و IP عمومی** را از خروجی‌ها حذف کنید.
+  - type: input
+    id: model
+    attributes:
+      label: مدل مودم
+      placeholder: "مثلاً Huawei N5368X / B818 / E5785"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: نسخه فریمور / Web UI
+      placeholder: "مثلاً 10.0.5.2(H1SP9C43) / WEBUI 10.0.5.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: وضعیت
+      options:
+        - "کامل کار می‌کند ✅"
+        - "کار می‌کند ولی داده‌ها ناقص است ⚠️"
+        - "وصل نمی‌شود / خطا می‌دهد ❌"
+    validations:
+      required: true
+  - type: input
+    id: login
+    attributes:
+      label: روش ورود (اگر می‌دانید)
+      placeholder: "SCRAM-SHA256 / Legacy SHA256 / Legacy Base64 / نمی‌دانم"
+  - type: textarea
+    id: behavior
+    attributes:
+      label: چه چیزی کار می‌کند و چه چیزی نه؟
+      placeholder: "کدام کارت‌ها/بخش‌ها داده نشان می‌دهند؟ پیام خطای برنامه چیست؟"
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: خروجی api/device/signal (با حذف اطلاعات حساس)
+      render: xml
+      description: "از پنل وب مودم یا ابزار مرورگر پس از ورود دریافت کنید. فقط ساختار تگ‌ها مهم است."
+  - type: textarea
+    id: statusxml
+    attributes:
+      label: خروجی api/monitoring/status
+      render: xml
+  - type: textarea
+    id: headers
+    attributes:
+      label: هدرهای پاسخ ورود (نام هدرها، بدون مقدار توکن)
+      placeholder: |
+        __RequestVerificationTokenone: ...
+        __RequestVerificationTokentwo: ...
+  - type: input
+    id: version
+    attributes:
+      label: نسخه Signal Finder و سیستم‌عامل
+      placeholder: "1.0.0 — Windows 11 / Android Chrome"

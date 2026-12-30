@@ -1,0 +1,35 @@
+# Rust build output
+/target/
+/target-test/
+/dist/
+**/*.rs.bk
+
+# Local secrets & old prototype (never commit)
+/_modem/
+/cj.txt
+/index.js
+/public.js
+/jq.js
+*.modem_pw
+.modem_pw
+.env
+.env.*
+
+# Local runtime data
+config.json
+places.json
+*.log
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc
+
+# Local test artifacts
+/docs/screenshots/tmp-*
+/test_ui.html
+/shot_*.png
