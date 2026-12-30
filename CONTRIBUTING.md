@@ -58,7 +58,7 @@ The E2E script regenerates screenshots in `docs/screenshots/` and fails on any J
 
 - Conventional commit style is appreciated (`feat:`, `fix:`, `docs:`, `test:` …).
 - Do not commit secrets, real modem configs, `places.json`, `_modem/`, or downloaded captures containing identifiers.
-- PRs should pass `cargo test --locked` (CI runs it on Linux; the release workflow builds Windows/Linux/macOS binaries).
+- PRs should pass `cargo test --locked` (CI runs it on Linux and builds on Windows; the release workflow publishes Windows and Linux binaries).
 
 ## Code of conduct
 

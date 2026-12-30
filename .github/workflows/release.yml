@@ -23,8 +23,6 @@ jobs:
             artifact: SignalFinder-windows-x64
           - os: ubuntu-latest
             artifact: signal-finder-linux-x64
-          - os: macos-latest
-            artifact: signal-finder-macos-arm64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -58,16 +56,6 @@ jobs:
           tar -C stage -czf signal-finder-linux-x64.tar.gz signal-finder-linux-x64
           ./target/release/signal-finder --version
 
-      - name: Package (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          mkdir -p "stage/signal-finder-macos-arm64"
-          cp target/release/signal-finder "stage/signal-finder-macos-arm64/"
-          cp README.md LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md "stage/signal-finder-macos-arm64/"
-          cp -r licenses "stage/signal-finder-macos-arm64/"
-          tar -C stage -czf signal-finder-macos-arm64.tar.gz signal-finder-macos-arm64
-          ./target/release/signal-finder --version
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -77,7 +65,6 @@ jobs:
             SignalFinder.exe
             SignalFinder-windows-x64.zip
             signal-finder-linux-x64.tar.gz
-            signal-finder-macos-arm64.tar.gz
 
   release:
     name: Publish GitHub Release

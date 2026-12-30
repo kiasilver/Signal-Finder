@@ -6,7 +6,7 @@ All notable changes to Signal Finder are documented here. Format follows [Keep a
 
 ### Added
 
-- **Single-file Rust application** (`SignalFinder.exe` on Windows; Linux/macOS binaries built in CI) with an embedded, offline web UI — no Python/Node/runtime required.
+- **Single-file Rust application** (`SignalFinder.exe` on Windows; Linux binary built in CI; macOS buildable from source) with an embedded, offline web UI — no Python/Node/runtime required.
 - **First-run setup wizard** (3 steps): connect instructions, automatic Huawei modem discovery with manual address fallback, password entry with friendly error handling, connection test and success summary.
 - **Live dashboard:** 5G NR and LTE anchor KPI cards (RSRP, RSRQ, SINR, band/bandwidth, Rank, CQI, ARFCN, PCI, eNodeB), 0–100 signal score ring, live RSRP/SINR chart (90 s / 5 min windows), connection summary, real-time traffic and monthly usage.
 - **Direction finder:** 24-sector compass dial, drag/input/±15° heading controls, guided 360° auto scan with per-sector averaging and best-direction recommendation, optional audio beep feedback.
@@ -19,7 +19,7 @@ All notable changes to Signal Finder are documented here. Format follows [Keep a
 - **Local discovery:** gateway + subnet + common Huawei address probing in parallel; LAN IP detection; primary LAN URL for phones/tablets.
 - **Security:** loopback/host-only setup API with Host-header (DNS rebinding) validation, JSON-only POSTs, strict CSP and security headers, read-only modem access, no telemetry, 64 KiB body limit, atomic config writes with 0600 permissions on Unix.
 - **Windows installer scripts:** `install.ps1` / `install.bat` (per-user install, shortcuts, optional startup and Private-profile firewall rule) and `uninstall.ps1`.
-- **Tests & tooling:** 32 Rust unit/integration tests against fake HiLink modems, 38-check headless Chrome E2E script, developer fake modem simulator, CI workflow and multi-platform GitHub Release workflow.
+- **Tests & tooling:** 32 Rust unit/integration tests against fake HiLink modems, 38-check headless Chrome E2E script, developer fake modem simulator, CI workflow and GitHub Release workflow (Windows + Linux).
 - **Documentation:** Persian README, API reference, compatibility guide, security policy, contributing guide, third-party notices and screenshots.
 
 ### Verified

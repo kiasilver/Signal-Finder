@@ -7,7 +7,7 @@
   <a href="../../actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kiasilver/signal-finder/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-1.80%2B-orange?style=flat-square&logo=rust">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green?style=flat-square"></a>
-  <img alt="Platform" src="https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20macOS-10b981?style=flat-square">
+  <img alt="Platform" src="https://img.shields.io/badge/Windows%20%7C%20Linux-10b981?style=flat-square">
 </p>
 
 <p align="center">
@@ -204,7 +204,7 @@ web/                 UI (HTML/CSS/JS خالص، RTL، PWA) — داخل باین
 scripts/             fake_modem.py، e2e_ui.mjs، install.ps1، install.bat، uninstall.ps1
 tests/               تست‌های یکپارچگی Rust
 docs/                API.md، COMPATIBILITY.md، اسکرین‌شات‌ها
-.github/workflows/   CI و Release (Windows/Linux/macOS)
+.github/workflows/   CI و Release (Windows + Linux)
 ```
 
 ---
